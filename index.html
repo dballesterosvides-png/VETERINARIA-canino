@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patitas Felices – Veterinaria & Estética Canina | San Gil, Santander</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde: #10B981;
+      --verde-dark: #059669;
+      --verde-light: #D1FAE5;
+      --verde-pale: #ECFDF5;
+      --naranja: #F97316;
+      --naranja-dark: #EA580C;
+      --naranja-light: #FFF7ED;
+      --blanco: #FFFFFF;
+      --gris-suave: #F8FFFE;
+      --gris-texto: #374151;
+      --gris-muted: #6B7280;
+      --sombra: 0 4px 24px rgba(16,185,129,0.10);
+      --sombra-card: 0 2px 16px rgba(0,0,0,0.07);
+      --radio: 16px;
+      --radio-sm: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--gris-texto);
+      background: var(--blanco);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--blanco);
+      border-bottom: 3px solid var(--verde);
+      box-shadow: 0 2px 12px rgba(16,185,129,0.10);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo .logo-icon {
+      width: 44px; height: 44px;
+      background: var(--verde);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    .nav-logo-text { line-height: 1.1; }
+    .nav-logo-text span {
+      display: block;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--verde-dark);
+    }
+    .nav-logo-text small {
+      font-size: 0.72rem;
+      color: var(--gris-muted);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--gris-texto);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--verde); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2.5px;
+      background: var(--verde-dark); border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .mobile-menu {
+      display: none; position: fixed; top: 70px; left: 0; right: 0;
+      background: var(--blanco);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      z-index: 99;
+      padding: 1.5rem 5%;
+      flex-direction: column; gap: 1.2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Nunito', sans-serif; font-weight: 700;
+      font-size: 1.05rem; color: var(--gris-texto);
+      text-decoration: none; padding: 0.3rem 0;
+      border-bottom: 1px solid var(--verde-light);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--verde-dark) 0%, var(--verde) 60%, #34D399 100%);
+      position: relative; overflow: hidden;
+      padding: 90px 5% 80px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 40px; min-height: 88vh;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    .hero-paws {
+      position: absolute; right: -20px; bottom: -20px;
+      font-size: 200px; opacity: 0.06;
+      transform: rotate(-20deg);
+      user-select: none; pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 600px; position: relative; z-index: 1;
+      animation: fadeSlideUp 0.8s ease both;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      color: var(--blanco);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700; font-size: 0.8rem;
+      padding: 6px 16px; border-radius: 50px;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.05em; text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      color: var(--blanco);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em { font-style: normal; color: var(--naranja); }
+
+    .hero p {
+      color: rgba(255,255,255,0.88);
+      font-size: 1.15rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      max-width: 480px;
+    }
+
+    .btn-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--naranja);
+      color: var(--blanco);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800; font-size: 1rem;
+      padding: 15px 32px; border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(249,115,22,0.35);
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-cta:hover {
+      background: var(--naranja-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(249,115,22,0.45);
+    }
+    .btn-cta svg { width: 22px; height: 22px; }
+
+    .hero-image-wrap {
+      position: relative; z-index: 1; flex-shrink: 0;
+      animation: fadeSlideUp 0.8s 0.2s ease both;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255,255,255,0.25);
+      border-radius: 24px;
+      padding: 2rem;
+      max-width: 280px;
+      text-align: center;
+    }
+    .hero-card .big-icon { font-size: 72px; }
+    .hero-card h3 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800; font-size: 1.1rem;
+      color: var(--blanco); margin: 1rem 0 0.4rem;
+    }
+    .hero-card p {
+      font-size: 0.9rem; color: rgba(255,255,255,0.82);
+      margin: 0;
+    }
+    .hero-stats {
+      display: flex; gap: 1rem; margin-top: 1.2rem;
+      justify-content: center;
+    }
+    .hero-stat {
+      background: rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 0.7rem 1rem;
+      flex: 1;
+    }
+    .hero-stat span { display: block; }
+    .hero-stat .num {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900; font-size: 1.5rem;
+      color: var(--naranja);
+    }
+    .hero-stat .lbl {
+      font-size: 0.72rem; color: rgba(255,255,255,0.75);
+    }
+
+    /* ── SECCIONES GENERALES ── */
+    section { padding: 80px 5%; }
+
+    .section-label {
+      display: inline-block;
+      font-family: 'Nunito', sans-serif; font-weight: 800;
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--verde);
+      background: var(--verde-pale);
+      padding: 5px 14px; border-radius: 50px;
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      color: var(--gris-texto);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    .section-title em { font-style: normal; color: var(--verde); }
+    .section-sub {
+      color: var(--gris-muted);
+      font-size: 1.05rem; line-height: 1.7;
+      max-width: 540px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── SERVICIOS ── */
+    #servicios { background: var(--gris-suave); }
+
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .servicio-card {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      padding: 2rem 1.8rem;
+      box-shadow: var(--sombra-card);
+      border: 1.5px solid transparent;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .servicio-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--verde);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .servicio-card:hover {
+      border-color: var(--naranja);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(249,115,22,0.15);
+    }
+    .servicio-card:hover::before { transform: scaleX(1); }
+
+    .serv-icon {
+      width: 60px; height: 60px;
+      background: var(--verde-pale);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+      margin-bottom: 1.2rem;
+    }
+    .servicio-card h3 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800; font-size: 1.15rem;
+      color: var(--gris-texto);
+      margin-bottom: 0.5rem;
+    }
+    .servicio-card p {
+      color: var(--gris-muted);
+      font-size: 0.95rem; line-height: 1.65;
+    }
+    .serv-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      background: var(--naranja-light);
+      color: var(--naranja-dark);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700; font-size: 0.75rem;
+      padding: 4px 12px; border-radius: 50px;
+    }
+
+    /* ── HORARIO ── */
+    #horario {
+      background: var(--blanco);
+      display: flex; flex-wrap: wrap;
+      align-items: center; gap: 60px;
+    }
+    .horario-content { flex: 1; min-width: 280px; }
+    .horario-card {
+      flex: 1; min-width: 280px;
+      background: var(--verde);
+      border-radius: var(--radio);
+      padding: 2.5rem;
+      color: var(--blanco);
+      position: relative; overflow: hidden;
+    }
+    .horario-card::after {
+      content: '🕐';
+      position: absolute; right: -10px; bottom: -10px;
+      font-size: 90px; opacity: 0.12;
+    }
+    .horario-card h3 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900; font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+    }
+    .horario-item {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 1rem;
+    }
+    .horario-item .icon-wrap {
+      width: 42px; height: 42px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .horario-item p { margin: 0; }
+    .horario-item .lbl {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.75);
+    }
+    .horario-item .val {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800; font-size: 1.05rem;
+    }
+    .badge-cerrado {
+      display: inline-block;
+      margin-top: 1.2rem;
+      background: var(--naranja);
+      color: var(--blanco);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700; font-size: 0.8rem;
+      padding: 6px 16px; border-radius: 50px;
+    }
+
+    /* ── UBICACIÓN ── */
+    #ubicacion { background: var(--gris-suave); }
+
+    .ubicacion-inner {
+      display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;
+    }
+    .ubicacion-info { flex: 1; min-width: 260px; }
+    .info-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+    .info-item .icon-box {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--verde-pale);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .info-item strong {
+      display: block;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800; font-size: 0.95rem;
+      color: var(--gris-texto);
+      margin-bottom: 3px;
+    }
+    .info-item span {
+      color: var(--gris-muted); font-size: 0.9rem;
+    }
+    .btn-maps {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--verde);
+      color: var(--blanco);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800; font-size: 0.9rem;
+      padding: 12px 24px; border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      margin-top: 0.5rem;
+    }
+    .btn-maps:hover { background: var(--verde-dark); transform: translateY(-2px); }
+
+    .mapa-wrap {
+      flex: 1.4; min-width: 280px;
+      border-radius: var(--radio);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      min-height: 320px;
+    }
+    .mapa-wrap iframe {
+      width: 100%; height: 320px; border: none; display: block;
+    }
+
+    /* ── CTA FINAL ── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--verde-dark), var(--verde));
+      padding: 80px 5%;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '🐾';
+      position: absolute; left: -30px; top: -20px;
+      font-size: 180px; opacity: 0.07;
+    }
+    .cta-section::after {
+      content: '🐾';
+      position: absolute; right: -30px; bottom: -20px;
+      font-size: 180px; opacity: 0.07;
+      transform: rotate(180deg);
+    }
+    .cta-section h2 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900; font-size: clamp(1.7rem, 4vw, 2.5rem);
+      color: var(--blanco); margin-bottom: 0.8rem;
+    }
+    .cta-section p {
+      color: rgba(255,255,255,0.85);
+      font-size: 1.1rem; margin-bottom: 2rem;
+    }
+    .cta-numero {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900; font-size: 1.4rem;
+      color: var(--naranja);
+      display: block; margin-top: 1.2rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #064E3B;
+      color: rgba(255,255,255,0.8);
+      padding: 48px 5% 32px;
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; gap: 40px;
+      margin-bottom: 2rem;
+    }
+    .footer-brand { flex: 1; min-width: 220px; }
+    .footer-brand .f-logo {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900; font-size: 1.4rem;
+      color: var(--blanco); margin-bottom: 0.4rem;
+    }
+    .footer-brand .f-sub {
+      font-size: 0.85rem; color: rgba(255,255,255,0.6);
+      margin-bottom: 0.8rem;
+    }
+    .footer-brand p {
+      font-size: 0.88rem; line-height: 1.6;
+      color: rgba(255,255,255,0.65);
+    }
+    .footer-col { flex: 1; min-width: 180px; }
+    .footer-col h4 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800; font-size: 0.9rem;
+      color: var(--blanco);
+      text-transform: uppercase; letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 0.5rem;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.2rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ── BOTÓN FLOTANTE WHATSAPP ── */
+    .whatsapp-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      width: 60px; height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      text-decoration: none;
+      animation: pulse-wa 2s ease infinite;
+    }
+    .whatsapp-float svg { width: 32px; height: 32px; }
+    .wa-tooltip {
+      position: absolute; right: 72px; top: 50%;
+      transform: translateY(-50%);
+      background: var(--gris-texto);
+      color: var(--blanco);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700; font-size: 0.8rem;
+      padding: 6px 12px; border-radius: 8px;
+      white-space: nowrap;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .wa-tooltip::after {
+      content: '';
+      position: absolute; left: 100%; top: 50%;
+      transform: translateY(-50%);
+      border: 6px solid transparent;
+      border-left-color: var(--gris-texto);
+    }
+    .whatsapp-float:hover .wa-tooltip { opacity: 1; }
+    .whatsapp-float:hover { animation-play-state: paused; transform: scale(1.08); }
+
+    @keyframes pulse-wa {
+      0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+      50% { box-shadow: 0 4px 40px rgba(37,211,102,0.8), 0 0 0 10px rgba(37,211,102,0.12); }
+    }
+
+    /* ── ANIMACIONES ── */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .hero {
+        flex-direction: column; min-height: auto;
+        padding: 60px 5% 60px;
+        text-align: center;
+      }
+      .hero p { max-width: 100%; }
+      .hero-image-wrap { display: none; }
+
+      #horario {
+        flex-direction: column;
+        padding: 60px 5%;
+      }
+
+      .cta-section { padding: 60px 5%; }
+
+      .btn-cta { font-size: 0.9rem; padding: 14px 26px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav id="inicio">
+  <a href="#inicio" class="nav-logo">
+    <div class="logo-icon">🐾</div>
+    <div class="nav-logo-text">
+      <span>Patitas Felices</span>
+      <small>Veterinaria & Estética Canina</small>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#horario">Horario</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="hamburger" id="menuBtn" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#inicio" onclick="closeMenu()">Inicio</a>
+  <a href="#servicios" onclick="closeMenu()">Servicios</a>
+  <a href="#horario" onclick="closeMenu()">Horario</a>
+  <a href="#ubicacion" onclick="closeMenu()">Ubicación</a>
+  <a href="#contacto" onclick="closeMenu()">Contacto</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-paws">🐾</div>
+  <div class="hero-content">
+    <span class="hero-badge">🐶 San Gil, Santander</span>
+    <h1>El mejor cuidado para tu <em>mejor amigo</em></h1>
+    <p>Veterinaria y estética canina con amor, profesionalismo y dedicación. Porque tu mascota merece lo mejor.</p>
+    <a href="https://wa.me/573003435190" class="btn-cta" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Agenda tu cita
+    </a>
+  </div>
+
+  <div class="hero-image-wrap">
+    <div class="hero-card">
+      <div class="big-icon">🐕</div>
+      <h3>¡Bienvenido a Patitas Felices!</h3>
+      <p>Tu veterinaria de confianza en San Gil</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="num">3</span>
+          <span class="lbl">Servicios</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num">6</span>
+          <span class="lbl">Días/semana</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICIOS ── -->
+<section id="servicios">
+  <div class="reveal">
+    <span class="section-label">Nuestros servicios</span>
+    <h2 class="section-title">Todo lo que tu mascota <em>necesita</em></h2>
+    <p class="section-sub">Ofrecemos atención profesional y cariñosa para que tu compañero de vida siempre esté feliz y saludable.</p>
+  </div>
+  <div class="servicios-grid">
+    <div class="servicio-card reveal">
+      <div class="serv-icon">🛁</div>
+      <h3>Baño y Peluquería</h3>
+      <p>Limpieza profunda y corte profesional a medida para que tu mascota luzca espectacular y se sienta cómoda.</p>
+      <span class="serv-tag">Estética Premium</span>
+    </div>
+    <div class="servicio-card reveal" style="transition-delay:0.1s">
+      <div class="serv-icon">✂️</div>
+      <h3>Corte de Uñas y Estética</h3>
+      <p>Cuidado detallado de uñas y acabados estéticos para el bienestar, confort y apariencia de tu perrito.</p>
+      <span class="serv-tag">Bienestar & Confort</span>
+    </div>
+    <div class="servicio-card reveal" style="transition-delay:0.2s">
+      <div class="serv-icon">🩺</div>
+      <h3>Consulta Veterinaria</h3>
+      <p>Atención médica profesional para diagnóstico, prevención y tratamiento. La salud de tu mascota es nuestra prioridad.</p>
+      <span class="serv-tag">Salud & Prevención</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── HORARIO ── -->
+<section id="horario">
+  <div class="horario-content reveal">
+    <span class="section-label">Horario de atención</span>
+    <h2 class="section-title">Estamos aquí <em>cuando nos necesitas</em></h2>
+    <p class="section-sub">Trabajamos de lunes a sábado para brindarte la mejor atención. ¡Agenda tu cita con anticipación!</p>
+    <a href="https://wa.me/573003435190" class="btn-cta" target="_blank" style="font-size:0.9rem; padding:13px 28px;">
+      <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Escríbenos al WhatsApp
+    </a>
+  </div>
+
+  <div class="horario-card reveal">
+    <h3>📅 Horario Semanal</h3>
+    <div class="horario-item">
+      <div class="icon-wrap">📆</div>
+      <p>
+        <span class="lbl">Días de atención</span>
+        <span class="val">Lunes a Sábado</span>
+      </p>
+    </div>
+    <div class="horario-item">
+      <div class="icon-wrap">⏰</div>
+      <p>
+        <span class="lbl">Horario de apertura</span>
+        <span class="val">8:00 a.m. – 6:00 p.m.</span>
+      </p>
+    </div>
+    <div class="horario-item">
+      <div class="icon-wrap">📞</div>
+      <p>
+        <span class="lbl">WhatsApp</span>
+        <span class="val">300 343 5190</span>
+      </p>
+    </div>
+    <span class="badge-cerrado">⚠️ Domingos: cerrado</span>
+  </div>
+</section>
+
+<!-- ── UBICACIÓN ── -->
+<section id="ubicacion">
+  <div class="reveal">
+    <span class="section-label">Dónde estamos</span>
+    <h2 class="section-title">Visítanos en <em>San Gil</em></h2>
+    <p class="section-sub">Estamos ubicados en el corazón de San Gil, Santander. ¡Ven y conócenos!</p>
+  </div>
+  <div class="ubicacion-inner">
+    <div class="ubicacion-info reveal">
+      <div class="info-item">
+        <div class="icon-box">📍</div>
+        <div>
+          <strong>Dirección</strong>
+          <span>Barrio Villa Olímpica, San Gil, Santander, Colombia</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="icon-box">⏰</div>
+        <div>
+          <strong>Horario</strong>
+          <span>Lunes a Sábado · 8:00 a.m. – 6:00 p.m.</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="icon-box">📱</div>
+        <div>
+          <strong>WhatsApp</strong>
+          <span>300 343 5190</span>
+        </div>
+      </div>
+      <a href="https://www.google.com/maps/search/villa+olimpica+san+gil+santander" target="_blank" class="btn-maps">
+        🗺️ Ver en Google Maps
+      </a>
+    </div>
+
+    <div class="mapa-wrap reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15857.68839398755!2d-73.13611!3d6.5564!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e440f45e27cdf4f%3A0x4e75d4b7c6bdf89c!2sSan%20Gil%2C%20Santander!5e0!3m2!1ses!2sco!4v1700000000000!5m2!1ses!2sco"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Mapa San Gil Santander">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA FINAL ── -->
+<section class="cta-section" id="contacto">
+  <div class="reveal">
+    <h2>¿Listo para consentir a tu mascota? 🐾</h2>
+    <p>Escríbenos y agenda tu cita fácilmente por WhatsApp. ¡Tu peludo merece lo mejor!</p>
+    <a href="https://wa.me/573003435190" class="btn-cta" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Escríbenos por WhatsApp
+    </a>
+    <span class="cta-numero">📞 300 343 5190</span>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <p class="f-logo">🐾 Patitas Felices</p>
+      <p class="f-sub">Veterinaria & Estética Canina</p>
+      <p>Cuidando a tus mascotas con amor y profesionalismo en San Gil, Santander.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Servicios</h4>
+      <ul>
+        <li>🛁 Baño y Peluquería</li>
+        <li>✂️ Corte de Uñas y Estética</li>
+        <li>🩺 Consulta Veterinaria</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Información</h4>
+      <ul>
+        <li>📍 Barrio Villa Olímpica, San Gil</li>
+        <li>📅 Lun – Sáb · 8 a.m. – 6 p.m.</li>
+        <li>📱 300 343 5190</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>❤️ Hecho con amor para las mascotas de San Gil · © 2025 Patitas Felices Veterinaria & Estética Canina</p>
+  </div>
+</footer>
+
+<!-- ── BOTÓN FLOTANTE WHATSAPP ── -->
+<a href="https://wa.me/573003435190" class="whatsapp-float" target="_blank" title="WhatsApp">
+  <span class="wa-tooltip">¡Escríbenos!</span>
+  <svg viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  function closeMenu() { mobileMenu.classList.remove('open'); }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
